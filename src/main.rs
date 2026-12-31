@@ -45,47 +45,9 @@ fn main() -> ExitCode {
             eprintln!("usage: cgsz sheet --out <file.png>");
             ExitCode::from(2)
         }
-        ["schema", "--write"] => {
-            if let Err(e) = std::fs::create_dir_all("schema") {
-                eprintln!("schema: {e}");
-                return ExitCode::FAILURE;
-            }
-            for (name, text) in cgsz::brief::schema_files() {
-                let path = Path::new("schema").join(name);
-                if let Err(e) = std::fs::write(&path, text) {
-                    eprintln!("{}: {e}", path.display());
-                    return ExitCode::FAILURE;
-                }
-            }
-            ExitCode::SUCCESS
-        }
-        ["schema", "--check"] => {
-            for (name, expected) in cgsz::brief::schema_files() {
-                let path = Path::new("schema").join(name);
-                match std::fs::read_to_string(&path) {
-                    Ok(actual) if actual == expected => {}
-                    Ok(_) => {
-                        eprintln!("stale schema: {}", path.display());
-                        return ExitCode::from(3);
-                    }
-                    Err(e) => {
-                        eprintln!("{}: {e}", path.display());
-                        return ExitCode::FAILURE;
-                    }
-                }
-            }
-            ExitCode::SUCCESS
-        }
-        ["schema", kind] => match cgsz::brief::schema_for(kind) {
-            Ok(val) => {
-                println!("{val:#}");
-                ExitCode::SUCCESS
-            }
-            Err(r) => {
-                eprintln!("{}", serde_json::to_string(&r).unwrap_or(r.reason));
-                ExitCode::FAILURE
-            }
-        },
+        ["schema", what] => cgs::cli::schema_command(what, cgsz::brief::schema_files, |kind| {
+            cgsz::brief::schema_for(kind).map_err(|r| serde_json::to_string(&r).unwrap_or(r.reason))
+        }),
         ["schema", ..] => {
             eprintln!("usage: cgsz schema [--write | --check | <kind>]");
             ExitCode::from(2)

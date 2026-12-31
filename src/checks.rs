@@ -247,14 +247,6 @@ fn decode_all<'a>(outputs: &'a [MadeOutput]) -> Result<Vec<DecodedAudio<'a>>, Ve
     }
 }
 
-fn faults_to_finding(faults: Vec<Fault>) -> Finding {
-    if faults.is_empty() {
-        Finding::Pass
-    } else {
-        Finding::Faults(faults)
-    }
-}
-
 fn resolve_style(make: &Make<'_>, parsed: &ParsedOrder) -> ResolvedSoundStyle {
     ResolvedSoundStyle::from_make(
         make.entries,
@@ -336,7 +328,7 @@ fn check_format(made: &Made, make: &Make<'_>) -> Finding {
             }
         }
     }
-    faults_to_finding(faults)
+    Finding::from_faults(faults)
 }
 
 fn check_level_safety(made: &Made, make: &Make<'_>) -> Finding {
@@ -349,7 +341,7 @@ fn check_level_safety(made: &Made, make: &Make<'_>) -> Finding {
 
     let tracks = match decode_all(&made.outputs) {
         Ok(t) => t,
-        Err(fs) => return faults_to_finding(fs),
+        Err(fs) => return Finding::from_faults(fs),
     };
     let mut faults = Vec::new();
     for t in tracks {
@@ -506,7 +498,7 @@ fn check_level_safety(made: &Made, make: &Make<'_>) -> Finding {
             }
         }
     }
-    faults_to_finding(faults)
+    Finding::from_faults(faults)
 }
 
 fn check_loudness(made: &Made, make: &Make<'_>) -> Finding {
@@ -516,7 +508,7 @@ fn check_loudness(made: &Made, make: &Make<'_>) -> Finding {
     let style = resolve_style(make, &parsed);
     let tracks = match decode_all(&made.outputs) {
         Ok(t) => t,
-        Err(fs) => return faults_to_finding(fs),
+        Err(fs) => return Finding::from_faults(fs),
     };
     let mut faults = Vec::new();
     let mut unproven_note: Option<String> = None;
@@ -619,7 +611,7 @@ fn check_silence(made: &Made, make: &Make<'_>) -> Finding {
 
     let tracks = match decode_all(&made.outputs) {
         Ok(t) => t,
-        Err(fs) => return faults_to_finding(fs),
+        Err(fs) => return Finding::from_faults(fs),
     };
     let mut faults = Vec::new();
     for t in tracks {
@@ -657,7 +649,7 @@ fn check_silence(made: &Made, make: &Make<'_>) -> Finding {
             ));
         }
     }
-    faults_to_finding(faults)
+    Finding::from_faults(faults)
 }
 
 fn check_ends(made: &Made, make: &Make<'_>) -> Finding {
@@ -668,7 +660,7 @@ fn check_ends(made: &Made, make: &Make<'_>) -> Finding {
     let is_loop = parsed.is_loop(&style);
     let tracks = match decode_all(&made.outputs) {
         Ok(t) => t,
-        Err(fs) => return faults_to_finding(fs),
+        Err(fs) => return Finding::from_faults(fs),
     };
     let mut faults = Vec::new();
     for t in tracks {
@@ -696,13 +688,13 @@ fn check_ends(made: &Made, make: &Make<'_>) -> Finding {
             ));
         }
     }
-    faults_to_finding(faults)
+    Finding::from_faults(faults)
 }
 
 fn check_dc(made: &Made, _make: &Make<'_>) -> Finding {
     let tracks = match decode_all(&made.outputs) {
         Ok(t) => t,
-        Err(fs) => return faults_to_finding(fs),
+        Err(fs) => return Finding::from_faults(fs),
     };
     let mut faults = Vec::new();
     for t in tracks {
@@ -714,7 +706,7 @@ fn check_dc(made: &Made, _make: &Make<'_>) -> Finding {
             ));
         }
     }
-    faults_to_finding(faults)
+    Finding::from_faults(faults)
 }
 
 fn check_seam(made: &Made, make: &Make<'_>) -> Finding {
@@ -727,7 +719,7 @@ fn check_seam(made: &Made, make: &Make<'_>) -> Finding {
     }
     let tracks = match decode_all(&made.outputs) {
         Ok(t) => t,
-        Err(fs) => return faults_to_finding(fs),
+        Err(fs) => return Finding::from_faults(fs),
     };
     let mut faults = Vec::new();
     for t in tracks {
@@ -766,7 +758,7 @@ fn check_seam(made: &Made, make: &Make<'_>) -> Finding {
             ));
         }
     }
-    faults_to_finding(faults)
+    Finding::from_faults(faults)
 }
 
 fn check_length(made: &Made, make: &Make<'_>) -> Finding {
@@ -777,7 +769,7 @@ fn check_length(made: &Made, make: &Make<'_>) -> Finding {
     let wanted = parsed.wanted_seconds(&mut style);
     let tracks = match decode_all(&made.outputs) {
         Ok(t) => t,
-        Err(fs) => return faults_to_finding(fs),
+        Err(fs) => return Finding::from_faults(fs),
     };
     let mut faults = Vec::new();
     for t in tracks {
@@ -801,7 +793,7 @@ fn check_length(made: &Made, make: &Make<'_>) -> Finding {
             ));
         }
     }
-    faults_to_finding(faults)
+    Finding::from_faults(faults)
 }
 
 fn check_register(made: &Made, make: &Make<'_>) -> Finding {
@@ -823,7 +815,7 @@ fn check_register(made: &Made, make: &Make<'_>) -> Finding {
         return Finding::unproven("sound.register was declared not_followed for this order");
     }
     match register_faults(&made.outputs, &style.register) {
-        Ok(faults) | Err(faults) => faults_to_finding(faults),
+        Ok(faults) | Err(faults) => Finding::from_faults(faults),
     }
 }
 
@@ -892,7 +884,7 @@ fn check_tempo(made: &Made, make: &Make<'_>) -> Finding {
     }
     let tracks = match decode_all(&made.outputs) {
         Ok(t) => t,
-        Err(fs) => return faults_to_finding(fs),
+        Err(fs) => return Finding::from_faults(fs),
     };
     let mut faults = Vec::new();
     let mut unproven = None;
@@ -989,7 +981,7 @@ fn check_key(made: &Made, make: &Make<'_>) -> Finding {
     }
     let tracks = match decode_all(&made.outputs) {
         Ok(t) => t,
-        Err(fs) => return faults_to_finding(fs),
+        Err(fs) => return Finding::from_faults(fs),
     };
     let mut faults = Vec::new();
     let mut unproven_note: Option<String> = None;
@@ -1085,7 +1077,7 @@ fn check_stereo_width(made: &Made, make: &Make<'_>) -> Finding {
     let style = resolve_style(make, &parsed);
     let tracks = match decode_all(&made.outputs) {
         Ok(t) => t,
-        Err(fs) => return faults_to_finding(fs),
+        Err(fs) => return Finding::from_faults(fs),
     };
     let mut faults = Vec::new();
     for t in tracks {
@@ -1129,7 +1121,7 @@ fn check_stereo_width(made: &Made, make: &Make<'_>) -> Finding {
             }
         }
     }
-    faults_to_finding(faults)
+    Finding::from_faults(faults)
 }
 
 fn check_takes(made: &Made, make: &Make<'_>) -> Finding {
@@ -1147,7 +1139,7 @@ fn check_takes(made: &Made, make: &Make<'_>) -> Finding {
     };
     let tracks = match decode_all(&made.outputs) {
         Ok(t) => t,
-        Err(fs) => return faults_to_finding(fs),
+        Err(fs) => return Finding::from_faults(fs),
     };
     let mut faults = Vec::new();
     if tracks.len() != expected_wavs {
@@ -1192,7 +1184,7 @@ fn check_takes(made: &Made, make: &Make<'_>) -> Finding {
             }
         }
     }
-    faults_to_finding(faults)
+    Finding::from_faults(faults)
 }
 
 /// Evaluates `cdsq` `sound.duration` and `sound.loudness` checks offered in `Make::entry_checks`
