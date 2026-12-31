@@ -161,8 +161,8 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
 name = "cgs"
-version = "0.7.0"
-source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=e5a8e7a621e699c6f0c8738c790c95b16110dc10#e5a8e7a621e699c6f0c8738c790c95b16110dc10"
+version = "0.8.0"
+source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=d42b2927c08025d617ae17c7e837fd659672661e#d42b2927c08025d617ae17c7e837fd659672661e"
 dependencies = [
  "base64",
  "cal",
