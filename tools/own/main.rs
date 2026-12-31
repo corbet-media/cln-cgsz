@@ -3,14 +3,14 @@
 
 #![forbid(unsafe_code)]
 
-use cgs::own::Out;
+use cgs::tools::program::Out;
 use cgs::{Refusal, Result};
 use cgsz::plan::{ZoundsPlan, render_plan};
 use std::path::Path;
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
-    cgs::own::main("cgsz-own", include_str!("tool.toml"), build)
+    cgs::tools::program::main("cgsz-own", include_str!("tool.toml"), build)
 }
 
 fn build(plan: &[u8], _: &Path, out: &mut Out<'_>) -> Result<()> {

@@ -161,14 +161,16 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
 name = "cgs"
-version = "0.5.0"
-source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=00b3db37baebf3a20a932cdb8a46696a62134002#00b3db37baebf3a20a932cdb8a46696a62134002"
+version = "0.7.0"
+source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=e5a8e7a621e699c6f0c8738c790c95b16110dc10#e5a8e7a621e699c6f0c8738c790c95b16110dc10"
 dependencies = [
+ "base64",
  "cal",
  "cgse",
  "declaration",
  "emit",
  "jsonschema",
+ "roxmltree",
  "rustix",
  "schemars",
  "serde",
@@ -1018,6 +1020,15 @@ dependencies = [
  "libc",
  "untrusted",
  "windows-sys",
+]
+
+[[package]]
+name = "roxmltree"
+version = "0.21.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4a9cd7b33b8883867a277a43930e18c9ba8a6e0c4950fddc95e4bab50609787a"
+dependencies = [
+ "memchr",
 ]
 
 [[package]]
