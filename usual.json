@@ -1,0 +1,15 @@
+{
+  "usual": {
+    "sound": {
+      "density": "moderate",
+      "distance": "close",
+      "dynamics": "wide",
+      "groove": [
+        "straight"
+      ],
+      "origin": "acoustic",
+      "space": "dry",
+      "stereo-width": "mono"
+    }
+  }
+}

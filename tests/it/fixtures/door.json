@@ -1,0 +1,1 @@
+{"contract": 1, "query": {"kind": "sound.effect"}, "loading": {"piece": "cdsa", "commit": "1111111111111111111111111111111111111111"}, "layers": [{"kind": "own", "source": "cdsb", "commit": "2222222222222222222222222222222222222222"}], "pieces": [{"piece": "cdsb", "commit": "2222222222222222222222222222222222222222"}], "rules": {}, "provenance": {}, "entries": {}}

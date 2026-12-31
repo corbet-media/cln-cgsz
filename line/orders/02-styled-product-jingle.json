@@ -1,0 +1,23 @@
+{
+  "contract": 1,
+  "order": "0194e162-0000-7000-8000-000000000902",
+  "work": "line-styled-product-jingle",
+  "kind": "sound.jingle",
+  "tool": "own",
+  "entries": {
+    "sound": "warm-chime"
+  },
+  "brief": {
+    "title": "Styled warm chime product mark",
+    "mood": "bright",
+    "seconds": 3.0,
+    "voice": "marimba",
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  },
+  "requestedAt": "2026-12-29T17:30:00.000Z[UTC]"
+}

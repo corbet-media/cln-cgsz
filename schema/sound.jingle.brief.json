@@ -1,0 +1,210 @@
+{
+  "$defs": {
+    "JingleMood": {
+      "description": "Mood for algorithmic motif generation in `sound.jingle`.",
+      "enum": [
+        "bright",
+        "calm",
+        "warm",
+        "playful",
+        "serious",
+        "urgent",
+        "resolved",
+        "curious"
+      ],
+      "type": "string"
+    },
+    "JingleNote": {
+      "additionalProperties": false,
+      "description": "One note in explicit-note `sound.jingle` mode.",
+      "properties": {
+        "length": {
+          "description": "Note duration in seconds (`[0.04, 10.0]`).",
+          "format": "double",
+          "maximum": 10.0,
+          "minimum": 0.04,
+          "type": "number"
+        },
+        "pitch": {
+          "description": "Scientific pitch notation (`C1` to `B7`, e.g. `\"C4\"`, `\"F#4\"`, `\"Bb3\"`).",
+          "minLength": 2,
+          "pattern": "^[A-G][#b]?[1-7]$",
+          "type": "string"
+        },
+        "start": {
+          "description": "Onset time in seconds (`[0.0, 10.0)`).",
+          "format": "double",
+          "maximum": 9.96,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "velocity": {
+          "description": "Optional note velocity (`0.1..=1.0`, default `0.8`).",
+          "format": "double",
+          "maximum": 1.0,
+          "minimum": 0.1,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "voice": {
+          "$ref": "#/$defs/Voice"
+        }
+      },
+      "required": [
+        "pitch",
+        "start",
+        "length",
+        "voice"
+      ],
+      "type": "object"
+    },
+    "Rights": {
+      "additionalProperties": false,
+      "description": "Rights stated by whoever orders, never assumed.",
+      "properties": {
+        "audience": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "holder": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "license": {
+          "description": "An SPDX licence expression.",
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "territories": {
+          "description": "ISO 3166-1 alpha-2 codes, or `001` for the world.",
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "holder",
+        "license",
+        "territories",
+        "audience"
+      ],
+      "type": "object"
+    },
+    "Voice": {
+      "description": "Musical voice for `sound.jingle` notes or motifs.",
+      "enum": [
+        "bell",
+        "marimba",
+        "pluck",
+        "piano",
+        "brass",
+        "pad",
+        "bass",
+        "chime",
+        "synth"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Brief for `sound.jingle` (1 to 10 s musical mark).",
+  "properties": {
+    "alt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "key": {
+      "description": "Optional tonal centre and mode (e.g. `\"D major\"`, `\"C minor\"`, `\"D dorian\"`).",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "mood": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/JingleMood"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Mood for motif generation when `notes` is omitted."
+    },
+    "notes": {
+      "description": "Explicit note list (`pitch`, `start`, `length`, `voice`); omit when using `mood`/`tempo`/`seconds`.",
+      "items": {
+        "$ref": "#/$defs/JingleNote"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "rights": {
+      "$ref": "#/$defs/Rights"
+    },
+    "seconds": {
+      "description": "Total duration in seconds (`1.0..=10.0`). Required in motif mode; optional in `notes` mode.",
+      "format": "double",
+      "maximum": 10.0,
+      "minimum": 1.0,
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "seed": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "tempo": {
+      "description": "Pulse tempo in BPM (`40..=220`).",
+      "format": "double",
+      "maximum": 220.0,
+      "minimum": 40.0,
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "title": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "voice": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Voice"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Optional lead voice in motif mode."
+    }
+  },
+  "required": [
+    "title",
+    "rights"
+  ],
+  "title": "JingleBrief",
+  "type": "object"
+}

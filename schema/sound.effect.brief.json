@@ -1,0 +1,209 @@
+{
+  "$defs": {
+    "EffectEvent": {
+      "description": "Physical or interface sound event.",
+      "enum": [
+        "hit",
+        "press",
+        "slide",
+        "tear",
+        "whoosh",
+        "pop",
+        "tick",
+        "rise",
+        "fall",
+        "success",
+        "error",
+        "notice",
+        "write",
+        "cut",
+        "knock",
+        "drop",
+        "hum",
+        "rain",
+        "wind",
+        "room"
+      ],
+      "type": "string"
+    },
+    "Force": {
+      "description": "Physical force / energy of the action.",
+      "enum": [
+        "light",
+        "medium",
+        "hard"
+      ],
+      "type": "string"
+    },
+    "Material": {
+      "description": "Physical material shaping resonant partials, damping, and spectral tilt.",
+      "enum": [
+        "paper",
+        "card",
+        "wood",
+        "metal",
+        "glass",
+        "stone",
+        "plastic",
+        "soft",
+        "water",
+        "air"
+      ],
+      "type": "string"
+    },
+    "Rights": {
+      "additionalProperties": false,
+      "description": "Rights stated by whoever orders, never assumed.",
+      "properties": {
+        "audience": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "holder": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "license": {
+          "description": "An SPDX licence expression.",
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "territories": {
+          "description": "ISO 3166-1 alpha-2 codes, or `001` for the world.",
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "holder",
+        "license",
+        "territories",
+        "audience"
+      ],
+      "type": "object"
+    },
+    "Size": {
+      "description": "Physical size of the sounding object or scene.",
+      "enum": [
+        "tiny",
+        "small",
+        "medium",
+        "large",
+        "huge"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The JSON brief of `sound.effect`.",
+  "properties": {
+    "alt": {
+      "description": "Optional custom text alternative.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "event": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EffectEvent"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "What happens (`hit`, `press`, `slide`, `tear`, `whoosh`, `pop`, `tick`, `rise`, `fall`,\n`success`, `error`, `notice`, `hum`, `rain`, `wind`, `room`, ...); optional when `order.preset` is set."
+    },
+    "force": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Force"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Action energy (`light`, `medium`, `hard`)."
+    },
+    "loop": {
+      "description": "Seamless loop without an audible seam (for `hum`, `rain`, `wind`, `room`).",
+      "type": "boolean"
+    },
+    "material": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Material"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "What it is made of (`paper`, `card`, `wood`, `metal`, `glass`, `stone`, `plastic`, `soft`, `water`, `air`)."
+    },
+    "rights": {
+      "$ref": "#/$defs/Rights"
+    },
+    "seconds": {
+      "description": "Length in seconds, only for events/presets where length makes sense.",
+      "format": "double",
+      "maximum": 30.0,
+      "minimum": 0.05,
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "seed": {
+      "description": "Seed governing take variation (`0` when absent).",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "size": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Size"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Physical scale (`tiny`, `small`, `medium`, `large`, `huge`)."
+    },
+    "takes": {
+      "description": "Slightly different takes (`1..=6`; defaults to `1` for loops, `3` otherwise).",
+      "format": "uint8",
+      "maximum": 6,
+      "minimum": 1,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "title": {
+      "description": "Short title of what happens.",
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "rights"
+  ],
+  "title": "EffectBrief",
+  "type": "object"
+}

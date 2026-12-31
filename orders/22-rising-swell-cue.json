@@ -1,0 +1,15 @@
+{
+  "contract": 1,
+  "order": "0194e200-0000-7000-8000-000000000022",
+  "kind": "sound.effect",
+  "brief": {
+    "title": "Rising transition swell",
+    "event": "rise",
+    "material": "air",
+    "size": "large",
+    "seconds": 1.2,
+    "takes": 1,
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-29T01:00:00.000Z[UTC]"
+}

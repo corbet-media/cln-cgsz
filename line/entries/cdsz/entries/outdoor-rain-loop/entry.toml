@@ -1,0 +1,18 @@
+contract = 1
+about = "Outdoor wide rain loop for background scene beds."
+state = "draft"
+
+[fields]
+character = ["steady", "open", "natural"]
+signature = "Continuous outdoor rain wash across mid and air bands with invisible seam."
+kind = "ambience"
+origin = "acoustic"
+timbre = ["smooth", "bright"]
+release = "loop"
+density = "moderate"
+register = ["low", "mid", "high"]
+space = "outdoor"
+stereo-width = "wide"
+distance = "mid"
+loudness = -22.0
+dynamics = "controlled"

@@ -1,0 +1,24 @@
+# Credit: Imaginative Prompting (CC BY 4.0).
+contract = 1
+about = "Seamless outdoor water-and-wood foley loop balancing continuous stream ambience with crisp unmasked hollow wood knocks and water drops."
+state = "draft"
+
+[fields]
+character = ["calm", "wet", "hollow", "unhurried"]
+signature = "Continuous thin water trickle rising into an unhurried pour punctuated by dry hollow wood knocks on stone and calm single water drops."
+never = ["music bed", "synthesized impacts", "shared-bus ambient ducking during knock", "speech"]
+kind = "effect"
+sources = ["hollow bamboo spout", "water stream", "wet stone", "pond water", "garden air"]
+origin = "acoustic"
+timbre = ["warm", "deep", "smooth"]
+duration = [10.0, 30.0]
+attack = "immediate"
+release = "loop"
+contour = "arch"
+variation = "coupled"
+density = "sparse"
+space = "outdoor"
+stereo-width = "focused"
+distance = "mid"
+loudness = -16
+dynamics = "wide"

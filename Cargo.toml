@@ -1,0 +1,43 @@
+[package]
+name = "cgsz"
+description = "Media zounds: sound effects and jingles computed by code, without models or recordings."
+version = "0.1.0"
+edition = "2024"
+publish = false
+default-run = "cgsz"
+build = "build.rs"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "cgsz"
+path = "src/main.rs"
+
+[[bin]]
+name = "cgsz-own"
+path = "tools/own/main.rs"
+
+[dependencies]
+# Root media kit, nouns, store, door, CLI.
+cgs = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811" }
+# Studio WAV, BS.1770 loudness, true peak, silence, and deterministic math.
+cstt-cut = { git = "https://git.corbet.ch/corbet-studio/cln-cstt.git", rev = "02e9146ea677df0caeaa694591abfff5566fe87b" }
+# PNG encoder for deterministic waveform and spectrogram pictures (already in root's lockfile).
+png = "0.18"
+# The brief's JSON Schema is generated from the Rust types.
+schemars = "1.2.3"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+
+[build-dependencies]
+# Stamps the commit into the binary, so that a recipe names the code that made it.
+cgs = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811" }
+
+[dev-dependencies]
+jsonschema = { version = "0.68", default-features = false }
+toml = "1"
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"

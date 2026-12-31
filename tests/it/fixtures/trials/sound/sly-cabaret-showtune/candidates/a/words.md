@@ -1,0 +1,1 @@
+`114 bpm` and `-14 LUFS` two-pass `loudnorm` (`-1 dBTP`, `LRA = 11`) are starting points from the source film and `master.py`. Opens directly with a short 4-bar piano intro, strips to slow rubato piano-and-voice in the bridge, lifts a key with double-time claps in the last chorus, and cuts dead on the final word with zero fade-out.

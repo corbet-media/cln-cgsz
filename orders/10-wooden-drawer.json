@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "order": "0194e200-0000-7000-8000-000000000010",
+  "kind": "sound.effect",
+  "preset": "drawer",
+  "brief": {
+    "title": "Wooden desk drawer open",
+    "seconds": 0.9,
+    "takes": 2,
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-29T01:00:00.000Z[UTC]"
+}

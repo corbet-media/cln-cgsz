@@ -1,0 +1,16 @@
+{
+  "contract": 1,
+  "order": "0194e200-0000-7000-8000-000000000007",
+  "kind": "sound.effect",
+  "brief": {
+    "title": "Whoosh for a cut",
+    "event": "whoosh",
+    "material": "air",
+    "size": "medium",
+    "force": "medium",
+    "seconds": 0.55,
+    "takes": 2,
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-29T01:00:00.000Z[UTC]"
+}

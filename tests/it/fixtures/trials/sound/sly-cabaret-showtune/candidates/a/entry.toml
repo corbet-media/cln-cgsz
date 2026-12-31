@@ -1,0 +1,24 @@
+# Copyright (c) 2026 Imaginative Prompting (MIT).
+contract = 1
+about = "Satirical cabaret-western showtune at 114 bpm with stripped piano-and-voice bridge, key-up final chorus, and dead stop."
+state = "draft"
+
+[fields]
+character = ["satirical", "gleeful", "theatrical", "swinging"]
+signature = "Stride piano and brass cabaret bounce that strips to piano and voice in the bridge, lifts a key with double-time claps in the final chorus, and stops dead."
+never = ["fade-out", "long-instrumental-intro", "mumbled-vocal", "flat-dynamics"]
+kind = "music"
+genre = ["cabaret", "western-swing", "showtune"]
+sources = ["stride piano", "clarinet", "muted trumpet", "upright bass", "gypsy-jazz guitar", "hand claps"]
+origin = "acoustic"
+timbre = ["bright", "hard", "warm"]
+attack = "immediate"
+release = "clean-stop"
+density = "moderate"
+tempo = 114
+meter = "4/4"
+groove = ["swung"]
+vocals = ["lead"]
+arc = "verse-chorus"
+loudness = -14
+dynamics = "wide"

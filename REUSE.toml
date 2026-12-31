@@ -1,0 +1,28 @@
+version = 1
+
+# The repository holds tools only.
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 Julian Y. Richard Corbet"
+SPDX-License-Identifier = "LGPL-3.0-only WITH LGPL-3.0-linking-exception"
+
+# Third-party material keeps its licence.
+[[annotations]]
+path = "tests/it/fixtures/trials/sound/kyoto-water-garden-foley/**"
+precedence = "override"
+SPDX-FileCopyrightText = "Imaginative Prompting (https://github.com/Imaginative-Prompting/most-satisfying-animation)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Third-party material keeps its licence.
+[[annotations]]
+path = "tests/it/fixtures/trials/sound/sly-cabaret-showtune/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Imaginative Prompting"
+SPDX-License-Identifier = "MIT"
+
+# Third-party material keeps its licence.
+[[annotations]]
+path = "tests/it/fixtures/trials/sound/timber-and-stone-mill-ambience/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Imaginative Prompting"
+SPDX-License-Identifier = "MIT AND CC-BY-4.0"

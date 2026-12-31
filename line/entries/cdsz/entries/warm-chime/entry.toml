@@ -1,0 +1,25 @@
+contract = 1
+about = "Warm acoustic chimes in D major for short product film marks."
+state = "draft"
+
+[fields]
+character = ["warm", "clear", "unhurried"]
+signature = "Resonant marimba and bell fourth-to-octave lift resolving cleanly."
+kind = "logo"
+origin = "acoustic"
+timbre = ["warm", "smooth"]
+attack = "gentle"
+release = "ring-out"
+contour = "rising"
+density = "moderate"
+register = ["low", "mid"]
+tempo = 112
+meter = "4/4"
+groove = ["straight"]
+key = "D major"
+vocals = ["none"]
+space = "intimate"
+stereo-width = "focused"
+distance = "mid"
+loudness = -16.0
+dynamics = "controlled"

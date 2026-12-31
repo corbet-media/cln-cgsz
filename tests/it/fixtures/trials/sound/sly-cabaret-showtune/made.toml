@@ -1,0 +1,8 @@
+# Not shown to the person before the choice.
+contract = 1
+
+[[candidate]]
+id = "a"
+request = ""
+by = "example-model"
+from = []

@@ -1,0 +1,14 @@
+contract = 1
+name = "own"
+version = "0.2.0"
+license = "LGPL-3.0-only WITH LGPL-3.0-linking-exception"
+state = "ready"
+needs = []
+kinds = [
+  "sound.effect",
+  "sound.jingle",
+]
+
+[uses.further]
+
+[uses.less_far]

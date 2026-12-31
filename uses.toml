@@ -1,0 +1,23 @@
+contract = 1
+
+[category.sound]
+kind = "Maps functional role (effect, ui, ambience, stinger, logo, bed, music) to envelope and voice character."
+origin = "Selects modal/noise acoustic synthesis, harmonic/FM electronic synthesis, or hybrid layering."
+timbre = "Shapes spectral tilt, cutoff, note transient hardness, harmonic warmth, roughness modulation, and sub body."
+duration = "Supplies or clamps duration in seconds when within the ordered sound's supported range."
+attack = "Shapes clip onset envelope as immediate (<= 5 ms), gentle (25-60 ms), or gradual swell."
+release = "Shapes ending as clean-stop, natural ring-out, smooth fade-out, or seamless overlap-wrapped loop."
+contour = "Shapes pitch trajectory (steady, rising, falling, arch) for cues, chimes, sweeps, and jingles."
+variation = "Governs take differentiation: single (1/identical), varied (seeded takes), stepped (ascending pitch steps); reports coupled as not_followed."
+density = "Scales layer count, grain/droplet rate, and chord voicing density across sparse, moderate, and dense."
+register = "Shapes spectral energy into sub (20-70 Hz), low (70-500 Hz), mid (500-2000 Hz), and high (2000-20000 Hz), keeping > 200 Hz overtones on sub."
+tempo = "Sets jingle pulse and beat grid in BPM; reports not_followed on unpulsed single-event effects."
+meter = "Sets jingle bar grouping and downbeat accents (4/4, 3/4, 6/8, 2/4, free)."
+groove = "Applies straight, swung, syncopated, driving, or unpulsed micro-timing to jingle notes."
+key = "Sets tonal centre and mode/scale for jingles and pitched cues."
+vocals = "Accepts none (instrumental); reports wordless, lead, or choir as not_followed."
+space = "Applies deterministic early reflections and Schroeder reverb tail for dry, intimate, hall, vast, or outdoor acoustics."
+stereo-width = "Outputs 1-channel mono for mono, or 2-channel stereo with narrow (focused) or broad (wide) M/S decorrelation."
+distance = "Adjusts direct-to-reverberant ratio and high-frequency air roll-off for close, mid, or far placement."
+loudness = "Normalizes integrated ITU-R BS.1770 / EBU R 128 loudness (for clips >= 400 ms) under the -1 dBTP true-peak ceiling."
+dynamics = "Shapes dynamic contrast (flat, controlled, wide) via soft bus compression and crest control."

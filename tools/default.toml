@@ -1,0 +1,9 @@
+contract = 1
+
+[kind."sound.effect"]
+tool = "own"
+reason = "Deterministic Rust physical/foley synthesis and waveform/spectrogram PNG sheet"
+
+[kind."sound.jingle"]
+tool = "own"
+reason = "Deterministic Rust motif and explicit-note synthesis and waveform/spectrogram PNG sheet"

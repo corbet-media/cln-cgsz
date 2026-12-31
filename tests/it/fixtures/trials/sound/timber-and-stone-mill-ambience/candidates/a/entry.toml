@@ -1,0 +1,23 @@
+# Copyright (c) 2026 Imaginative Prompting (MIT code; CC BY 4.0 field measurements).
+contract = 1
+about = "Physical spatial soundscape balancing low stone-grind rumble and rhythmic wooden gear chatter indoors against broadband sail sweeps and open wind outdoors."
+state = "draft"
+
+[fields]
+character = ["grounded", "mechanical", "spatial", "weather-driven"]
+signature = "Low-band stone-grind rumble and coupled wooden cog chatter indoors contrasting with periodic sail-sweep broadband whooshes and exterior wind."
+never = ["synthetic drone pads", "clipped peaks above -3 dBTP", "unwrapped phase detuning on frame drops", "speech bleed"]
+kind = "ambience"
+sources = ["stone rollers", "wooden cog gears", "sweeping canvas sails", "timber chutes", "stage wind"]
+origin = "acoustic"
+timbre = ["deep", "rough", "warm"]
+attack = "gentle"
+release = "loop"
+variation = "coupled"
+density = "moderate"
+register = ["sub", "low", "mid"]
+space = "hall"
+stereo-width = "wide"
+distance = "mid"
+loudness = -23
+dynamics = "wide"
