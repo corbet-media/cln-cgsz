@@ -20,7 +20,7 @@ path = "tools/own/main.rs"
 
 [dependencies]
 # Root media kit, nouns, store, door, CLI.
-cgs = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "83d1d0189a358e49174325757d648e01953a2f73" }
+cgs = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "f38eb68a8425f39132bc340385ed6a39e3f1ea8f" }
 # Studio WAV, BS.1770 loudness, true peak, silence, and deterministic math.
 cstt-cut = { git = "https://git.corbet.ch/corbet-studio/cln-cstt.git", rev = "02e9146ea677df0caeaa694591abfff5566fe87b" }
 # PNG encoder for deterministic waveform and spectrogram pictures (already in root's lockfile).
@@ -32,7 +32,7 @@ serde_json = "1.0.154"
 
 [build-dependencies]
 # Stamps the commit into the binary, so that a recipe names the code that made it.
-cgs = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "83d1d0189a358e49174325757d648e01953a2f73" }
+cgs = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "f38eb68a8425f39132bc340385ed6a39e3f1ea8f" }
 
 [dev-dependencies]
 jsonschema = { version = "0.68", default-features = false }
